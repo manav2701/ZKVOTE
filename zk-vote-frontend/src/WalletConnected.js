@@ -1,31 +1,75 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import "./styles.css";
+import { Link } from "react-router-dom"
 
 const WalletConnected = ({ wallet }) => {
-  const navigate = useNavigate();
-
   if (!wallet) {
-    return <p className="loading-text">Loading wallet details...</p>;
+    return (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          minHeight: "100vh",
+          width: "100vw",
+          textAlign: "center",
+        }}
+      >
+        <h1>⚠️ Wallet Not Connected</h1>
+        <p>Please connect your wallet to continue.</p>
+        <Link to="/" style={{ display: "inline-block", width: "100%" }}>
+          <button style={{ width: "100%", minHeight: "48px", marginTop: "24px" }}>← Go Back</button>
+        </Link>
+      </div>
+    )
   }
 
   return (
-    <div className="container">
-      <h1 className="title">Wallet Connected</h1>
-      <p className="description">Your wallet is now connected.</p>
-
-      {/* Public Key - Click to Copy */}
-      <p
-        className="wallet-info"
-        title="Click to copy"
-        onClick={() => navigator.clipboard.writeText(wallet.publicKey)}
+    <>
+      <style>
+        {`
+          .generate-proof-btn {
+            background: #fff;
+            color: #222;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            width: 220px;
+            min-height: 48px;
+            margin-top: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+          }
+          .generate-proof-btn:hover {
+            transform: scale(1.05);
+          }
+        `}
+      </style>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          minHeight: "100vh",
+          width: "100vw",
+          textAlign: "center",
+        }}
       >
-        <strong>Public Key:</strong> {wallet.publicKey}
-      </p>
+        <h1>✅ Wallet Connected</h1>
 
-      <button className="next-btn" onClick={() => navigate("/generate-proof")}>Next</button>
-    </div>
-  );
-};
+        <p style={{ marginTop: "24px", marginBottom: "8px" }}>Your Account Address:</p>
+        <div className="wallet-info">{wallet.publicKey}</div>
 
-export default WalletConnected;
+        <p style={{ marginTop: "24px", color: "rgba(255, 255, 255, 0.8)" }}>
+          You are ready to proceed with the authentication flow.
+        </p>
+
+        <Link to="/generate-proof" style={{ display: "block" }}>
+          <button className="generate-proof-btn">Generate Proof →</button>
+        </Link>
+      </div>
+    </>
+  )
+}
+
+export default WalletConnected
